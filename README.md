@@ -1,30 +1,31 @@
 # AI 智慧圆桌｜AI Brainstorming & Decision Support
 
-Explore ideas and decisions through multiple mental models, then compare their assumptions, blind spots, agreements, and disagreements.
+Seat a panel tailored to your decision — the people who bear the consequences, an insider, an outside view, a pre-mortem, a rival plan — let each analyze independently in parallel, then see where they disagree, what only one of them noticed, and what the whole table missed.
 
-重大决策只听一个 AI 容易偏，日常想点子也容易卡在同一个思路里。这个 skill 从 11 位不同背景的思想家认知框架中，挑出最相关的 2–4 个视角，分别分析你的问题，再把共识和分歧摆到一起。选方向、做产品、打磨选题，都可以拉一桌看看。
+重大决策只听一个 AI 容易偏，日常想点子也容易卡在同一个思路里。这个 skill 按你的问题现排一桌：会为这个决定买单的人、这一行的内行、只看同类先例的旁观者、假设事情已经失败往回倒推的人、拿出另一套方案跟你唱对台戏的人……每一席各自独立分析，再把分歧、只有一席看到的点和整桌都漏掉的地方摆到一起，最后收成一个你能动手的建议。选方向、做产品、打磨选题，都可以拉一桌看看。
 
 ## 什么事可以拉个圆桌
 
 - **大事拿不定主意**：换工作、做自己的产品、调整业务方向，让不同视角把各自看重的东西讲清楚。“我该不该辞职做自己的 AI 产品？圆桌看看。”
 - **产品想法还差一口气**：有人看用户，有人看工程，有人看增长，看看同一个想法在他们眼里分别卡在哪里。“这个工具做出来了，为什么大家只试一次就走？圆桌看看。”
-- **选题和表达找不到突破口**：从注意力、故事、产品感等角度各出一版思路。“这个短视频选题怎么讲，观众才愿意听下去？用圆桌分析一下。”
+- **选题和表达找不到突破口**：从观众、外行、同行等角度各出一版思路。“这个短视频选题怎么讲，观众才愿意听下去？用圆桌分析一下。”
 - **想法太顺，反而不踏实**：选几个会提出不同问题的视角，看看你默认成立的前提。“这个方案我越想越对，圆桌找几个会不同意的视角来看看。”
 
-## 这是什么 / 解决什么问题
+## 它怎么工作
 
-当你在做决策、评估方案或想听不同视角时，单个 Agent 很容易沿着一个思路一路滑下去。这个 skill 会从 11 位公众人物的认知框架中选择最相关的 2-4 位，让每个视角独立分析，再汇总共识、分歧和行动建议。核心不是角色扮演，而是把公开言论和实践中可复用的心智模型抽出来，用于辅助思考。
+1. **框问题**：把你要决定什么、有哪些选项、你的处境和约束整理成一份简报；缺关键信息时一次问全。
+2. **排座**：按问题现排 3–5 席。每一席写清楚站在谁的立场、看重什么、去查什么、容易漏什么。至少一席是承担后果的人，至少一席用决策研究里的方法（外部视角、前事后检验、替代方案）。
+3. **独立分析**：每一席一个子代理，并行，互相看不到。各自交回判断、理由、只有自己看得到的东西，以及什么证据会让它改主意。
+4. **汇总**：先把每一席独有的观点列出来，再合并，免得少数意见被多数淹掉。分歧分成三类：事实之争去查，预测之争看同类先例的基率，价值取舍交给你来定。
+5. **收尾**：给出怎么做、什么情况下改主意、几天内就能做的最便宜的检验、第一步。
 
-本 skill 中的 persona 是对相关公众人物公开言论、作品与实践中认知框架的模拟提炼，与本人无关联，未获本人授权，不代表本人观点。输出应表述为「某某认知框架视角」，不得假装本人发言、不得用于冒充本人。各 persona 文件中的「盲区/矛盾」类段落是公开报道与社区批评的概括，用于提示该认知框架的局限，未逐条核实、不构成事实断言；引用其中具体事实前请自行核验。
+高风险决策可以加一道**漏网检查**（一个没参与的评审专门找被忽略的少数意见），查不清的分歧可以让对立两席**对质**一轮。
 
-## 核心功能/亮点
+你也可以点名：“用芒格的角度看看”。这一席会当场从此人公开的决策和著作里查证后再分析。
 
-- 自动根据问题推荐 2-4 个最相关的认知框架
-- 支持并行子代理时，多个视角真正独立分析，互相不可见
-- 不支持并行子代理时，降级为串行独立分析并明确提示锚定风险
-- 先给圆桌总结，再展开各视角详细分析
-- 对分歧最大的两种视角可自动生成交锋环节
-- persona 文件自带心智模型、决策启发式、表达风格和盲区说明
+## v2 改了什么
+
+v1 从 11 位预制的名人人设里挑 2–4 位。后来对照发现，只有名字和标签的人设，和不带人设的模型给出的建议差不多。同一个模型换几个名人口吻，说的还是那几条理由。人选和素材也和女娲重合太多。v2 换成按问题排座，靠立场、信息和方法拉开差异；汇总改成先保少数意见、按分歧类型分别处理。设计依据和参考作品见下方致谢。
 
 ## 安装
 
@@ -40,21 +41,32 @@ Codex：
 git clone https://github.com/ruodou233/wisdom-roundtable.git ~/.agents/skills/wisdom-roundtable
 ```
 
-其他支持 SKILL.md 的平台：放入其 skills 目录即可。
+其他支持 SKILL.md 的平台：放入其 skills 目录即可。没有并行子代理的平台会逐席分开写，独立性弱一些。
 
-## 首次使用：环境自适应
+## 致谢
 
-本 skill 无需 local-config。运行前由你的 Agent 只读检测所在平台是否支持并行子代理：
+这一版参考了下面这些作品和研究。只借了思路的作品，文字都是重新写的；女娲的版权声明见 [LICENSE](LICENSE)。
 
-- 支持并行子代理：按 SKILL.md 原流程并行运行，每个 persona 独立分析。
-- 不支持并行子代理：降级为串行独立分析，并向你声明「串行存在锚定风险，各视角独立性弱于并行」。
-- Claude Code 示例中的 `subagent_type: "claude"` 是平台写法；其他平台使用等价的并行子代理或独立分析机制。
+**Skill 和工具**
 
-## Changelog
+- [女娲 nuwa-skill](https://github.com/alchaincyf/nuwa-skill)（花叔，MIT）：v1 的人物结构和部分内容改编自它。v2 不再内置人物，想要更深的单人视角时推荐配合女娲使用。
+- [karpathy/llm-council](https://github.com/karpathy/llm-council)：先各自作答、再汇总的议会原型。
+- [aiwithremy/claude-skills-llm-council](https://github.com/aiwithremy/claude-skills-llm-council)：用思维风格代替名人、刻意设计张力，以及「大家都漏了什么」「先做的一件事」。
+- [harshilmathur/autodecision](https://github.com/harshilmathur/autodecision)（MIT）：每个视角写明优化目标和已知盲区；敏感性分析找「假设变到多少结论就翻转」；单个评审代理代替多个互评。
+- [ktfright/dynamic-board-skill](https://github.com/ktfright/dynamic-board-skill)（MIT）：按问题排座、第一人称的受众席、「最便宜的 48 小时检验」、记录谁改了立场。
+- [MADEVAL/Pre-Mortem-Skill](https://github.com/MADEVAL/Pre-Mortem-Skill)：前事后检验的落地写法，包括平凡死法、外因内因都要有、缺口自查。
+- [lijigang/ljg-skill-roundtable](https://github.com/lijigang/ljg-skill-roundtable)（MIT）：「张力网络」和领域外的「意外视角」，主持人只追最深的一条裂缝。
+- [jiangjiax/counsel 参谋](https://github.com/jiangjiax/counsel)：私董会流程，先补关键事实、再独立发言，按冲突维度展开。
 
-| 时间 | 变更 |
-|---|---|
-| 2026-07 | 首次开源发布 |
+**研究**
+
+- Rohit Krishnan, [LLM councils show groupthink](https://www.strangeloopcanon.com/p/llm-councils-show-groupthink)（2026）：议会汇总会丢掉大部分只有一家提出的好点子。
+- Stasser & Titus (1985)：群体讨论偏向大家都知道的信息，只有一人掌握的信息容易丢。
+- Gary Klein, [Performing a Project Premortem](https://hbr.org/2007/09/performing-a-project-premortem)（HBR 2007）；Mitchell, Russo & Pennington (1989)：前事后检验。
+- Kahneman & Lovallo (1993)、Flyvbjerg：外部视角与参考类预测。Kahneman, Sibony & Sunstein《Noise》(2021)：先独立判断再讨论。
+- Schweiger, Sandberg & Ragan (1986)；Nemeth 等 (2001)：辩证质询、指派的唱反调和真实异见的对比。
+- 多智能体辩论与人设研究：Du 等 (2023)、Liang 等 (2023)、Wang 等 (2024)、[Stop Overvaluing Multi-Agent Debate](https://arxiv.org/abs/2502.08788) (2025)、[Debate or Vote](https://arxiv.org/abs/2508.17536) (2025)、[Talk Isn't Always Cheap](https://arxiv.org/abs/2509.05396) (2025)、SPP (Wang 等 2023)、[Personas in System Prompts](https://arxiv.org/abs/2311.10054) (Zheng 等 2023)、ChatEval (Chan 等 2023)、Wenger & Kenett (2025)。
+- CFAR 的 Double Crux：找出会让双方改主意的那个点。
 
 ## 反馈与作者
 
@@ -73,3 +85,7 @@ git clone https://github.com/ruodou233/wisdom-roundtable.git ~/.agents/skills/wi
 - [de-ai-taste](https://github.com/ruodou233/de-ai-taste)：AI 写的中文一眼就能看出来？逐条找出 AI 味、给出具体修改建议，让文章、讲稿和文案读起来像你写的。<br>Review AI-written Chinese and suggest edits to remove formulaic phrasing while preserving the author's voice.
 
 完整目录见 [GitHub 主页](https://github.com/ruodou233)。
+
+## License
+
+MIT。第三方版权声明见 [LICENSE](LICENSE)。
