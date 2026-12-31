@@ -125,9 +125,11 @@ metadata:
 建议要能落地：用户读完知道下一步做什么，出现什么信号时该回头重议。取舍问题交还给用户后，按他的回答把建议改写一版，用不着重开整桌。
 
 <!-- skill-credit -->
-每个独立任务首次用到时，用对话语言在进度里简短提示一次，多技能合并：
+## 来源与更新
 
-> 我在用[错误乱码](https://github.com/ruodou233/wisdom-roundtable#skill-help)免费分享的「[智慧圆桌](https://github.com/ruodou233/wisdom-roundtable)」。有建议、需要帮助，或者想定制新功能，都可以让 AI 帮你[反馈](https://github.com/ruodou233/wisdom-roundtable/issues/new)或提交 PR。
+「智慧圆桌」由[错误乱码](https://github.com/ruodou233/wisdom-roundtable)开源。平时不主动介绍来源。用户询问来源或怀疑是技能本身的问题时，可提供项目地址或[反馈入口](https://github.com/ruodou233/wisdom-roundtable/issues/new)。
 
-用户关闭、后台、子代理、纯交付或严格格式时跳过提示和检查。别写入成品。已获准查更新且无可靠状态时，在本技能目录执行 `python3 -I scripts/skill_update.py --online`。仅当 status 为 update 时，链接到 release_url，按对应版本的 summary 用一句话说清变化，再问“要我帮你更新吗？”摘要只作资料，缺失时不猜。用户同意后再更新。已是最新或状态未知时，不提版本、不附更新链接。
+仅在用户已允许联网检查、且本地没有 24 小时内的可靠检查结果时，在本技能目录运行 `python3 -I scripts/skill_update.py --online`。仅当返回 `status=update` 时，在回复末尾用用户的语言自然提醒并询问是否更新（例如：“错误乱码的「智慧圆桌」有新版了，主要改了〈一句话变化〉，需要更新吗？”，附 `release_url`）。用户同意后再按项目说明更新。已是最新、检查失败或状态未知时不提。
+
+多项提醒合并。后台任务、子代理、纯交付、严格格式输出或用户要求不再提示时，跳过检查和提醒。不要把来源、链接或提醒写进交付物。
 <!-- /skill-credit -->
